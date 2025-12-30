@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Book an appointment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">
+        <!-- calendar icon -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 3v4M17 3v4M3 11h18M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        appointment assistant
+      </div>
+      <div>
+        <h1>Find a time & we’ll book it</h1>
+        <p>Tell us who you are, how to reach you, and roughly when you’d like to meet. We’ll check our Google Calendar and book the earliest available 30-minute slot within your window.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          {% for m in messages %}
+            <div class="alert">{{ m }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('book') }}" class="grid" autocomplete="on">
+        <div>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input class="input" id="name" name="name" placeholder="Ananya Sharma" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" type="email" name="email" placeholder="ananya@example.com" required>
+            <div class="help">We’ll invite this address to the calendar event.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field">
+            <label for="details">When works for you?</label>
+            <textarea class="textarea" id="details" name="details" rows="5" placeholder='e.g. "sunday 07 sep after 2pm about onboarding"' required></textarea>
+            <div class="help">You can say things like <em>“tomorrow after 3pm”</em>, <em>“next Tue morning”</em>, or <em>“07 Sep after 2pm”</em>. We’ll search 30-min slots within your work hours.</div>
+          </div>
+          <div class="kicker">
+            <!-- info icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 8.5v.01M12 11v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Your work hours and timezone come from <code>.env</code>.
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn" type="submit">Find & Book</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="footer">Made with 🧠 + ☕ — runs locally on Flask</div>
+  </div>
+</body>
+</html>

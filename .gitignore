@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Virtual environment
+venv/
+.venv/
+
+# Google OAuth secrets
+google/credentials.json
+google/token.json
+
+# Flask
+instance/
